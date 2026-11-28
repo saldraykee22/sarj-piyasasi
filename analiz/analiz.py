@@ -108,6 +108,51 @@ ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"%{v:.0f}"))
 ax.set_title("Soketler ayın yaklaşık %90'ında boş duruyor", loc="left", fontsize=11)
 kaydet(fig, "4-doluluk.png", KAYNAK + "\nDoluluk = toplam şarj süresi / (soket sayısı × ayın saat sayısı)")
 
+# 5 - Güç sınıfı: 151 kW üstü soketlerin toplam içindeki payı (çeyreklik)
+g = pd.read_csv(KOK / "veri" / "guc_sinifi.csv").pivot(index="ceyrek", columns="sinif", values="soket")
+gpay = 100 * g.div(g.sum(axis=1), axis=0)
+fig, ax = plt.subplots(figsize=(8, 4.2))
+xs = range(len(gpay))
+ax.plot(xs, gpay["151kW+"], color=DC, lw=2, marker="o", ms=5, mec=YUZEY, mew=2)
+for i in (0, len(gpay) - 1):
+    ax.annotate(f"%{tr(gpay['151kW+'].iloc[i], 1)}", (i, gpay["151kW+"].iloc[i]), textcoords="offset points",
+                xytext=(0, 9), ha="center", fontsize=9)
+ax.set_ylim(0, 30); ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"%{v:.0f}"))
+ax.set_xticks(list(xs)[::2]); ax.set_xticklabels([c.replace("-Q", " Ç") for c in gpay.index[::2]])
+ax.set_title("151 kW üstü ultra hızlı soketlerin toplamdaki payı iki katına çıktı", loc="left", fontsize=11)
+kaydet(fig, "5-ultra-hizli.png", KAYNAK.replace("(Haz 2024 – Eki 2026 raporları)", "(Ekim 2026 raporu, çeyreklik)"))
+
+# 6 - Antalya'nın ülke şarj tüketimindeki payı
+il = pd.read_csv(KOK / "veri" / "il_tuketim.csv")
+ant = il[il.il == "ANTALYA"].set_index("ay")
+fig, ax = plt.subplots(figsize=(8, 4.2))
+xa = range(len(ant))
+ax.bar(xa, ant.pay_yuzde, width=0.7, color=AC)
+for i in (int(ant.pay_yuzde.values.argmin()), int(ant.pay_yuzde.values.argmax())):
+    ax.annotate(f"%{tr(ant.pay_yuzde.iloc[i], 1)}", (i, ant.pay_yuzde.iloc[i]), textcoords="offset points",
+                xytext=(0, 4), ha="center", fontsize=9)
+ax.set_ylim(0, 6); ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"%{v:.0f}"))
+x_ekseni(ax, ant.index, 3)
+ax.set_title("Antalya'nın şarj tüketimindeki payı yazın yükseliyor", loc="left", fontsize=11)
+kaydet(fig, "6-antalya.png", KAYNAK + "\nPay = Antalya'daki istasyonların tüketimi / Türkiye toplamı (EPDK 'ilk on il' grafiği)")
+
+# 7 - Tüketimde ilk üç marka
+mt = pd.read_csv(KOK / "veri" / "marka_tuketim.csv")
+fig, ax = plt.subplots(figsize=(8, 4.2))
+renk3 = {"Trugo": AC, "Zes": DC, "Eşarj": "#1baf7a"}
+for mk, c in renk3.items():
+    s3 = mt[mt.marka == mk].set_index("ay").pay_yuzde.reindex(d.index)
+    ax.plot(range(len(s3)), s3.values, color=c, lw=2)
+    ax.text(len(s3) - 1 + 0.3, s3.iloc[-1], f"{mk}  %{tr(s3.iloc[-1], 1)}", va="center", fontsize=9)
+ax.set_ylim(0, 30); ax.set_xlim(-0.5, len(d) + 3.5); x_ekseni(ax, d.index, 3)
+ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"%{v:.0f}"))
+ax.set_title("Tüketimde ilk üç marka: enerjinin %43'ü", loc="left", fontsize=11)
+kaydet(fig, "7-markalar.png", KAYNAK)
+
+yg = pd.read_csv(KOK / "veri" / "yogunlasma.csv").set_index("ay")
+ms = pd.read_csv(KOK / "veri" / "marka_soket.csv")
+satis = pd.read_csv(KOK / "veri" / "ea_satis.csv").set_index("ay").satis
+
 son, yil_once = "2026-10", "2025-10"
 r = {
     "donem": {"soket_serisi": [a.index[0], a.index[-1]], "ac_dc_serisi": [d.index[0], d.index[-1]]},
@@ -131,6 +176,16 @@ r = {
         "dc": [round(d.mwh_dc[yil_once], 2), round(d.mwh_dc[son], 2), round(d.mwh_dc[son] / d.mwh_dc[yil_once], 2)],
         "ac": [round(d.mwh_ac[yil_once], 2), round(d.mwh_ac[son], 2), round(d.mwh_ac[son] / d.mwh_ac[yil_once], 2)],
     },
+    "guc_sinifi_pay": {c: [round(gpay[c].iloc[0], 1), round(gpay[c].iloc[-1], 1)] for c in gpay.columns},
+    "guc_sinifi_kat": {c: round(g[c].iloc[-1] / g[c].iloc[0], 2) for c in g.columns},
+    "guc_donem": [g.index[0], g.index[-1]],
+    "antalya": {"sira": sorted(set(int(x) for x in ant.sira)), "pay_min": [ant.pay_yuzde.idxmin(), float(ant.pay_yuzde.min())],
+                "pay_max": [ant.pay_yuzde.idxmax(), float(ant.pay_yuzde.max())], "mwh_" + son: float(ant.tuketim_mwh[son]),
+                "mwh_2026-07": float(ant.tuketim_mwh["2026-07"])},
+    "yogunlasma": {m: {k: float(yg.loc[m, k]) for k in yg.columns if pd.notna(yg.loc[m, k])} for m in ["2024-06", "2025-07", son]},
+    "marka_son": {r.marka: {"ac": int(r.soket_ac), "dc": int(r.soket_dc)} for r in ms[ms.ay == son].head(3).itertuples()},
+    "tuketim_ilk3_son": {r.marka: float(r.pay_yuzde) for r in mt[mt.ay == son].head(3).itertuples()},
+    "ea_satis_son12": int(satis.loc["2025-11":son].sum()),
 }
 (KOK / "veri" / "sonuclar.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
 print(json.dumps(r, ensure_ascii=False, indent=1))

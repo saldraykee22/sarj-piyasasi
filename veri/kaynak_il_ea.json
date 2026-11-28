@@ -1,0 +1,138 @@
+{
+  "aciklama": "TÜİK resmî veri portalı açık JSON uç noktalarından il ve yakıt kırılımları.",
+  "onemli_not": "TÜİK il × yakıt türü kırılımını yayımlamıyor. il_ea.csv'de elektrikli_otomobil sütunu bu yüzden yalnız 'Türkiye' satırında doludur.",
+  "portal": "https://databrowser2.tuik.gov.tr",
+  "api_tabani": "https://databrowser2.tuik.gov.tr/api/core/",
+  "dugum": {
+    "nodeId": 1,
+    "kod": "TUIK",
+    "ad": "Dağıtım Yönetim Sistemi"
+  },
+  "veri_setleri": {
+    "il_ve_otomobil": "TR,DF_MOTORLU_KARA_TASIT_ILLER_V3,1.0",
+    "ulke_ve_yakit": "TR,DF_MOTORLU_KARA_TASIT_YAKIT_CINSI_V4,1.0"
+  },
+  "boyutlar": {
+    "il_veri_seti_structure": [
+      "REF_AREA",
+      "FREQ",
+      "INDICATOR",
+      "AY",
+      "UNIT_MEASURE",
+      "TIME_PERIOD"
+    ],
+    "yakit_veri_seti_structure": [
+      "REF_AREA",
+      "FREQ",
+      "INDICATOR",
+      "AY",
+      "UNIT_MEASURE",
+      "TIME_PERIOD"
+    ],
+    "il_veri_seti_veri": [
+      "REF_AREA",
+      "FREQ",
+      "INDICATOR",
+      "AY",
+      "ARAC_TUR",
+      "UNIT_MEASURE",
+      "TIME_PERIOD"
+    ],
+    "yakit_veri_seti_veri": [
+      "REF_AREA",
+      "FREQ",
+      "INDICATOR",
+      "AY",
+      "YAKIT_TUR",
+      "UNIT_MEASURE",
+      "TIME_PERIOD"
+    ]
+  },
+  "boyut_buyuklukleri": {
+    "il_veri_seti": [
+      82,
+      1,
+      1,
+      12,
+      9,
+      2,
+      262
+    ],
+    "yakit_veri_seti": [
+      1,
+      1,
+      1,
+      12,
+      7,
+      2,
+      261
+    ]
+  },
+  "donem": "2026-10",
+  "satir_sayilari": {
+    "il_ea.csv_il": 81,
+    "turkiye_ea_aylik.csv_ay": 261
+  },
+  "istekler": [
+    {
+      "url": "https://databrowser2.tuik.gov.tr/config/config.json",
+      "yontem": "GET",
+      "istek_govdesi": null,
+      "http_durum": 200,
+      "icerik_tipi": "application/json",
+      "bayt": 235,
+      "sha256": "47736fb35092dc619089324a0dcbdf3e65fbf890c3b649310fee5675f76f8b58",
+      "erisim_zamani_utc": "2026-11-28T17:22:12+00:00"
+    },
+    {
+      "url": "https://databrowser2.tuik.gov.tr/api/core/nodes",
+      "yontem": "GET",
+      "istek_govdesi": null,
+      "http_durum": 200,
+      "icerik_tipi": "application/json",
+      "bayt": 2851,
+      "sha256": "9feb5579516a219b96d0ddf0ded1b4a349e5dc5b53f50cbc63bf353abca9e723",
+      "erisim_zamani_utc": "2026-11-28T17:22:13+00:00"
+    },
+    {
+      "url": "https://databrowser2.tuik.gov.tr/api/core/nodes/1/datasets/TR,DF_MOTORLU_KARA_TASIT_ILLER_V3,1.0/structure",
+      "yontem": "GET",
+      "istek_govdesi": null,
+      "http_durum": 200,
+      "icerik_tipi": "application/json",
+      "bayt": 9607,
+      "sha256": "eb83dedf4a002d62d269b72df748127d5c1d09a3242fa168cc0a2e00ff1e81fa",
+      "erisim_zamani_utc": "2026-11-28T17:22:13+00:00"
+    },
+    {
+      "url": "https://databrowser2.tuik.gov.tr/api/core/nodes/1/datasets/TR,DF_MOTORLU_KARA_TASIT_YAKIT_CINSI_V4,1.0/structure",
+      "yontem": "GET",
+      "istek_govdesi": null,
+      "http_durum": 200,
+      "icerik_tipi": "application/json",
+      "bayt": 9484,
+      "sha256": "b71398ce364283f950f43049c1a1204410cd827a64acc7b63653c794a43c2b17",
+      "erisim_zamani_utc": "2026-11-28T17:22:14+00:00"
+    },
+    {
+      "url": "https://databrowser2.tuik.gov.tr/api/core/nodes/1/datasets/TR,DF_MOTORLU_KARA_TASIT_ILLER_V3,1.0/data?lastNObservations=1",
+      "yontem": "POST",
+      "istek_govdesi": [],
+      "http_durum": 200,
+      "icerik_tipi": "application/json",
+      "bayt": 3690993,
+      "sha256": "d2254e72d9054d37721b84396acad6805070b07be639076a006b664d72948862",
+      "erisim_zamani_utc": "2026-11-28T17:22:15+00:00"
+    },
+    {
+      "url": "https://databrowser2.tuik.gov.tr/api/core/nodes/1/datasets/TR,DF_MOTORLU_KARA_TASIT_YAKIT_CINSI_V4,1.0/data",
+      "yontem": "POST",
+      "istek_govdesi": [],
+      "http_durum": 200,
+      "icerik_tipi": "application/json",
+      "bayt": 63064,
+      "sha256": "7ae6b1c07d6f341a724fa9bb30b8ed6dadd5a5fd31b375b9da18cb7799230e05",
+      "erisim_zamani_utc": "2026-11-28T17:22:16+00:00"
+    }
+  ]
+}

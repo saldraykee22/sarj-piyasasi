@@ -43,6 +43,15 @@ Her ay, 13 aylık pencereler sayesinde ortalama altı rapordan fazlasında geçi
 
 Soket sayısı ay sonu stokudur. Ay içinde açılan soketler tüm ay boyunca varmış gibi sayılır, bu da soket başına değerleri hafifçe düşük gösterir.
 
+## Ek veri kümeleri (ajanlarla çıkarıldı)
+
+Ayrıntılı yöntem ve kontrol çıktıları `ajan-raporlari/` altında. Her biri şefçe bağımsız kontrol edildi.
+
+- **Güç sınıfı dağılımı** (`cikar_guc_satis.py`). Yığılmış çubuk grafikte etiket sırası seri sırası değil. Sınıf ataması, lejant rengi ile vektör katmanlarının eşleştirilmesi ve etiketlerin y konumu ile yapıldı. 26 raporda tutarlı. 2025'in dört çeyreğinde beş sınıfın toplamı toplam soket sayısına birebir eşit. 2023 Ç4 – 2024 Ç3'te sınıf toplamı ile aylık toplam soket arasında 104–646, 2026 Ç2–Ç3'te 44 soketlik farklar var; EPDK'nın iki grafiği farklı kesim tarihleri kullanıyor olabilir. AC (1–22 kW) / DC (23 kW+) ayrımı ile AC/DC soket sayıları arasındaki fark 2024 Ç4'ten beri en çok 210 sokete kadar; 2024 Ç3'te AC'de 643'e çıkıyor. 60 değer, grafiğin görüntüsüyle elle karşılaştırıldı.
+- **Tüketimde ilk 10 il** (`cikar_il.py`). Her il payı, aylık toplam enerjiden hesaplanan payla en çok 0,02 puan farklı.
+- **Marka verisi** (`cikar_marka.py`). 2026-10 dışındaki raporlarda çubuk grafiğin marka adları metin değil vektör çizim. Adlar sayfa görüntüsünden okundu ve kodda sabit olarak duruyor. 2024-06, 2025-01 ve 2025-09 aylarının adları görüntüyle elle karşılaştırıldı, hepsi doğru. Aynı markanın farklı yazımları tek ada indirildi (Wat = Wat Mobilite, Zeplin = Zeplin Car Rental vb.). Pasta grafiklerinde marka adı yok; yüzdeler yalnız doğrulama için kullanıldı. Yalnız ilk 10/20 marka bilindiği için HHI hesaplanmadı, CR1/CR3/CR5 hesaplandı.
+- **TÜİK il verisi** (`cikar_il_ea.py`). TÜİK'in açık JSON servisi (`databrowser2.tuik.gov.tr`, girişsiz) kullanıldı. Sonuç olumsuz: **TÜİK il × yakıt türü kırılımı yayımlamıyor.** Yakıt veri setinde yalnız Türkiye var, il veri setinde yakıt boyutu yok. Bu yüzden il bazında elektrikli araç sayısı resmi kaynaktan alınamadı. Alınanlar: il bazında toplam otomobil (Ekim 2026) ve ülke geneli elektrikli otomobil serisi (2005–2026). Ekim 2026'da TÜİK elektrikli otomobil sayısı 501.005, EPDK raporundaki elektrikli araç sayısı 506.372 (%1,07 fark; EPDK sayısı otomobil dışı araçları da kapsıyor olabilir).
+
 ## Sınırlar
 
 - İl, ilçe ve istasyon bazında veri yok. Konum hakkında hiçbir şey söylenemez.
