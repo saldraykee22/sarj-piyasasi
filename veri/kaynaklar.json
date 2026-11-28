@@ -1,0 +1,239 @@
+{
+ "liste_sayfasi": "https://www.epdk.gov.tr/Detay/Icerik/3-0-222/enerji-donusumusarj-hizmeti-piyasasi--istatistik",
+ "indirme_tarihi": "2026-11-28",
+ "raporlar": [
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri-Ekim 2026",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=NlO0s9IUgwE=",
+   "ay": 10,
+   "yil": 2026,
+   "dosya": "2026-10.pdf",
+   "sha256": "8e23a3b462cc1b952b052b7672b3e49b77170c4e29607917a17958af378fe5ca"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri-Eylül 2026",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=d5QpxuDNgvE=",
+   "ay": 9,
+   "yil": 2026,
+   "dosya": "2026-09.pdf",
+   "sha256": "2a1248a9f4ac9fddd76db32b35ee714dcd15b351b39f1dec1a149f3318828dfd"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri-Ağustos 2026",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=U/yQUauTyjU=",
+   "ay": 8,
+   "yil": 2026,
+   "dosya": "2026-08.pdf",
+   "sha256": "e35fd64e0eebc250212289b82882b1a3f6b5aa8c6460cf57d1c1c1a1621ce122"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri-Temmuz 2026",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=FtV2s1VI2+A=",
+   "ay": 7,
+   "yil": 2026,
+   "dosya": "2026-07.pdf",
+   "sha256": "1bc6e2671865879e7b609d632497cff1ee0b750b310d2feb39552970b327b1a7"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri-Haziran 2026",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=5oMcNetqBM4=",
+   "ay": 6,
+   "yil": 2026,
+   "dosya": "2026-06.pdf",
+   "sha256": "b144e8f4559753468e577531450ed52cc31c1c11a63044180e5a9b724b3b87f1"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri-Mayıs 2026",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=4dQ8lBYrTmE=",
+   "ay": 5,
+   "yil": 2026,
+   "dosya": "2026-05.pdf",
+   "sha256": "4026e0672f12010fe0c50487138dd8dc560e8083e781c75cde82bb422c23cf41"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri-Nisan2026",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=dIOt7rN2OQY=",
+   "ay": 4,
+   "yil": 2026,
+   "dosya": "2026-04.pdf",
+   "sha256": "34b04fa5c98ffbd16a8144f9cdccfb34e852d62be1957b6a414380c10150504a"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri-Mart 2026",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=KLUOOzZKtRM=",
+   "ay": 3,
+   "yil": 2026,
+   "dosya": "2026-03.pdf",
+   "sha256": "6674c8dc7a08bd54fa45e9a23bef9b0ebf469f992bcc71de8ee36734e3841437"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri-Şubat 2026",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=aOhEbkeEVGM=",
+   "ay": 2,
+   "yil": 2026,
+   "dosya": "2026-02.pdf",
+   "sha256": "675093e2d8e82c8a22c3364f8b2a8b0349db2b58a080b25a4d8439666d2227a6"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri Ocak 2026 raporu",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=HdQsLkgGTGQ=",
+   "ay": 1,
+   "yil": 2026,
+   "dosya": "2026-01.pdf",
+   "sha256": "bf69e7637a3cd4827f8b740fcc20036a18797ef8002ad843e8811a3a90bafeff"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri aralık 2025",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=K7Px7AKCJUc=",
+   "ay": 12,
+   "yil": 2025,
+   "dosya": "2025-12.pdf",
+   "sha256": "05d185b5c9b2754ca247ddb5080fdb09b3348c3341d6d59a37c4070e5d5f48f6"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri-Kasım 2025",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=d2VeeV5DiC0=",
+   "ay": 11,
+   "yil": 2025,
+   "dosya": "2025-11.pdf",
+   "sha256": "b7a422a8b7d98661eb57fd6f3bd0c9cde390e0fc00ebca92ad616388acb52005"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri-Ekim 2025",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=UOhPLg9ZLis=",
+   "ay": 10,
+   "yil": 2025,
+   "dosya": "2025-10.pdf",
+   "sha256": "4b6ac90433251df5c9e8deed7713beaeba3e695152a1cc64b7c53ba1ff8ec2f9"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri-Eylül 2025",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=zVGf/SzEpnw=",
+   "ay": 9,
+   "yil": 2025,
+   "dosya": "2025-09.pdf",
+   "sha256": "80428aab1975c693d6e231f2a3dae7c6ae4d60b749cb38f9925b516edd8efcbc"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri-Ağustos 2025",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=hj9F4VC6EKs=",
+   "ay": 8,
+   "yil": 2025,
+   "dosya": "2025-08.pdf",
+   "sha256": "b23c952e26c1fd6596ba4e4bdfc15491f6599b60ba8fce7ff18619e68419a633"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=rLIkiF6kY7s=",
+   "ay": 7,
+   "yil": 2025,
+   "tamamlandi": true,
+   "dosya": "2025-07.pdf",
+   "sha256": "15c205c702d220651c37aa427d23ee5e9b2bc5dff127379de79905881aed8fb2"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri-Haziran 2025",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=6La0IBiCOuY=",
+   "ay": 6,
+   "yil": 2025,
+   "dosya": "2025-06.pdf",
+   "sha256": "0ab7d3dcfeb405a6bad7c3e3e87fe1d52820033b710cb83fdcb3cd10e4ceac81"
+  },
+  {
+   "baslik": "Mayıs 2025",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=nWykNR7qluc=",
+   "ay": 5,
+   "yil": 2025,
+   "dosya": "2025-05.pdf",
+   "sha256": "0034c878d728b1520b94d9b58d90286bcc3097b0ad4a63ecea50edde5ec1805b"
+  },
+  {
+   "baslik": "Nisan 2025",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=0HfIwkHDT9Y=",
+   "ay": 4,
+   "yil": 2025,
+   "dosya": "2025-04.pdf",
+   "sha256": "08a25770b165898b7c78fb5717e4368a0fec24d6d7215273821d131b086df2c6"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri-Mart 2025",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=lsp3mFJAeT8=",
+   "ay": 3,
+   "yil": 2025,
+   "dosya": "2025-03.pdf",
+   "sha256": "874bf2e3efc68b614afd8cd362f0fbc873f96f63ebe62ce39a10f94355ba859e"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri - Şubat 2025",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=yjf09cih3Jw=",
+   "ay": 2,
+   "yil": 2025,
+   "dosya": "2025-02.pdf",
+   "sha256": "b817f7cd2095a6784d8d01efab8202e0eb5259e863245b309881b769480deffa"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri-Ocak 2025",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=yxe8WmYktO0=",
+   "ay": 1,
+   "yil": 2025,
+   "dosya": "2025-01.pdf",
+   "sha256": "97dad261f5bd69c37f2b687fa0cbed8b72a8f872107e34aba885390c6cd2bd6c"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri-Aralık 2024",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=uczhHsWpt80=",
+   "ay": 12,
+   "yil": 2024,
+   "dosya": "2024-12.pdf",
+   "sha256": "df0b7fd5bf4ce9e6236aaee83d583352fb8b513339cd3e9ff076234f0594bb69"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri-Kasım 2024",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=1Bn1SfJu+Ck=",
+   "ay": 11,
+   "yil": 2024,
+   "dosya": "2024-11.pdf",
+   "sha256": "06254db0752bc94d7cf400470b84435a06b01ec01d557a360994d6e37bc7f4af"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri-Ekim 2024",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=b5g7y3tF1H4=",
+   "ay": 10,
+   "yil": 2024,
+   "dosya": "2024-10.pdf",
+   "sha256": "d188818c822b5e72071a9e10d028d3644210c4d6a97d70ea18adcb37fcd7ca9b"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri-Eylül 2024",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=+UFGec+OkDA=",
+   "ay": 9,
+   "yil": 2024,
+   "dosya": "2024-09.pdf",
+   "sha256": "8910ee5e23ca99fe440085e45377a845a1949ae6d9711717486ffe347628e37e"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri-Ağustos 2024",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=GK0GTEtEJgs=",
+   "ay": 8,
+   "yil": 2024,
+   "dosya": "2024-08.pdf",
+   "sha256": "7162b6faf27d4215dac539ad23cab5764babda2c7c062ba469ed1e315bd43c90"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri-Temmuz 2024",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=XnFJ1O+RjEw=",
+   "ay": 7,
+   "yil": 2024,
+   "dosya": "2024-07.pdf",
+   "sha256": "ea2e3f369a35a079425e6fd49bc44929d31d99315db4b2e203134af341979579"
+  },
+  {
+   "baslik": "Şarj Hizmeti Piyasası Aylık İstatistikleri-Haziran 2024",
+   "url": "https://www.epdk.gov.tr/Detay/DownloadDocument?id=0xMETJiLDdc=",
+   "ay": 6,
+   "yil": 2024,
+   "dosya": "2024-06.pdf",
+   "sha256": "522c85bc8357d4f186a0bad7177f946d7a17db6db6b08e963eea67e05355f7be"
+  }
+ ]
+}

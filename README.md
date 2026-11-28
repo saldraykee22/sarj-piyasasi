@@ -1,0 +1,89 @@
+# Türkiye Elektrikli Araç Şarj Piyasası: EPDK Verisi Ne Söylüyor?
+
+*Turkish EV charging market, read from 29 monthly EPDK reports · English summary below*
+
+EPDK'nın Haziran 2024 – Ekim 2026 arasında yayımladığı 29 aylık şarj piyasası raporunu (PDF) makine okunur veriye çevirdim, kontrol ettim ve bir şarj ağı işletmecisinin (CPO) soracağı dört soruya baktım. Her sayı bu repodaki kodla yeniden üretilebilir.
+
+## Dört bulgu
+
+### 1. Araçlar soketlerden hızlı çoğalıyor
+
+![Araç ve soket büyümesi](grafikler/1-buyume.png)
+
+- Haziran 2024'ten Ekim 2026'ya elektrikli araç sayısı **123.977 → 506.372** (4,1 kat), ticari şarj soketi **20.065 → 49.703** (2,5 kat).
+- Soket başına araç **6,2 → 10,2**. Araç başına kurulu şarj gücü **9,8 kW → 7,8 kW**.
+- Son bir yılda (Ekim 2025 → Ekim 2026) araç 1,51 kat, soket 1,37 kat, DC soket 1,39 kat arttı. Fark kapanmıyor.
+
+### 2. Enerjinin çoğu DC soketlerden geçiyor
+
+![DC payı](grafikler/2-dc-payi.png)
+
+- DC soketlerin toplam içindeki payı 2023 ortasında **%23** iken 2025 ortasında **%42**'ye çıktı, o günden beri **%43–44**'te sabit.
+- Aynı dönemde verilen enerjinin **%79–88**'i DC soketlerden geçti (Ekim 2026: %81).
+
+### 3. Bir DC soket, bir AC soketin 5–10 katı enerji veriyor
+
+![Soket başına enerji](grafikler/3-soket-basina-enerji.png)
+
+- Ekim 2026'da soket başına aylık enerji: **AC 0,57 MWh, DC 3,17 MWh**. 16 ay boyunca oran 4,9 ile 9,8 kat arasında.
+- Soket başına enerji bir yılda arttı: **DC +%26** (2,52 → 3,17 MWh), **AC +%46** (0,39 → 0,57 MWh). Yani soketler daha yoğun kullanılıyor.
+- DC'de yaz zirvesi belirgin: Temmuz 2026'da 3,73, Ağustos 2026'da 3,99 MWh/soket.
+- Ortalama DC şarj Ekim 2026'da **29,3 kWh ve 36 dakika**. DC şarjın ortalama gücü 16 ayda **43 kW → 49 kW** yükseldi.
+
+### 4. Soketler ayın yaklaşık %90'ında boş
+
+![Doluluk](grafikler/4-doluluk.png)
+
+- Bir soketin ayın kaçta kaçında araca bağlı olduğu: ortalama **AC %9,4, DC %8,9** (Ekim 2026: AC %10,5, DC %8,7).
+- Bu bir Türkiye ortalaması. Otoyol ve şehir içi istasyonlar arasındaki fark bu veride görünmüyor.
+
+## Bir şarj ağı işletmecisi için ne anlama gelebilir (yorum)
+
+Aşağıdakiler veriden çıkan **yorumlar**, kanıtlanmış sonuçlar değil:
+
+- **Gelir DC'de.** Enerjinin beşte dördü DC'den geçiyor ve DC soket başına enerji bir yılda %26 arttı. Yeni yatırımda DC'nin ağırlığı veriyle uyumlu.
+- **Ortalamada darboğaz yok, ama sıkışma yaklaşıyor.** Doluluk %9–10 civarında ve araç/soket oranı her ay artıyor. Ortalama doluluk düşükken bile yoğun saatlerde ve yaz yolculuklarında kuyruk oluşabilir. Saatlik veri bu repoda henüz yok.
+- **Yer seçimi kritik.** Ülke ortalaması %9 doluluk diyor, ama bu sayı iyi yerdeki istasyonla boş yerdekinin ortalaması. İstasyon bazında veri olmadan hangi yerin kazandırdığı bu analizden çıkmaz.
+
+## Neyi bilmiyoruz
+
+- **İl ve istasyon bazında veri yok.** EPDK raporları il düzeyinde yalnızca tüketimde ilk 10 ili veriyor. Bu yüzden bu analiz ülke geneli.
+- **Doluluk, araç bağlı kalma süresi.** Şarj bittikten sonra bağlı kalan süre de buna dahil olabilir.
+- **Enerji verisinin kapsamı.** Enerji, süre ve adet verileri işletmecilerin otomasyon sistemiyle EPDK'ya gönderdiği verilerdir. Her soketin eksiksiz raporlayıp raporlamadığını bilmiyoruz. Eksik raporlama varsa soket başına değerler olduğundan düşük görünür.
+- **Araç sayısı tüm elektrikli araçları kapsar** (TÜİK). Evde şarj olanlar da dahil, soketler ise yalnızca ticari olanlar.
+
+Ayrıntılar ve EPDK verisindeki tutarsızlıklar: [YONTEM.md](YONTEM.md)
+
+## Yeniden üretmek
+
+```bash
+pip install -r requirements.txt
+python indir.py              # 29 PDF'i EPDK'dan indirir (veri/ham/, ~27 MB)
+python analiz/cikar.py       # PDF'lerden serileri çıkarır
+python analiz/dogrula.py     # 17 kontrol; biri başarısızsa çıkış kodu 1
+python analiz/analiz.py      # grafikler + veri/sonuclar.json
+```
+
+| Dosya | İçerik |
+|---|---|
+| `veri/aylik.csv` | Haziran 2023 – Ekim 2026: araç, soket (toplam/AC/DC), kurulu güç |
+| `veri/ac_dc.csv` | Temmuz 2025 – Ekim 2026: AC/DC enerji, süre, şarj adedi |
+| `veri/seriler_ham.csv` | Her rapordan okunan her değer (rapor, metrik, ay) |
+| `veri/tutarlilik.csv` | Aynı ay için raporlar arasında farklı çıkan değerler |
+| `veri/kaynaklar.json` | Her PDF'in EPDK bağlantısı ve SHA-256 özeti |
+| `veri/sonuclar.json` | README'deki her sayı |
+
+---
+
+## English summary
+
+I converted 29 monthly EPDK (Turkish energy regulator) charging-market reports, June 2024 – October 2026, into machine-readable data, cross-checked them, and looked at four questions a charge point operator would ask.
+
+1. **EVs outgrow sockets.** EVs ×4.1 (124k → 506k) vs. commercial sockets ×2.5 (20k → 50k). EVs per socket 6.2 → 10.2.
+2. **DC carries the energy.** DC is 43–44% of sockets but 79–88% of energy delivered.
+3. **A DC socket delivers 5–10× an AC socket.** October 2026: 3.17 vs 0.57 MWh per socket per month. DC per-socket energy +26% year over year.
+4. **Sockets sit idle ~90% of the time.** Average occupancy: AC 9.4%, DC 8.9%. This is a national average with no site-level data.
+
+Every number is reproducible from the code. Known data issues are documented in [YONTEM.md](YONTEM.md).
+
+*Veri: [EPDK Şarj Hizmeti Piyasası İstatistikleri](https://www.epdk.gov.tr/Detay/Icerik/3-0-222/enerji-donusumusarj-hizmeti-piyasasi--istatistik) · Hazırlayan: Alper Yusuf Kesici*
