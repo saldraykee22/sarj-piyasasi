@@ -2,6 +2,8 @@
 
 *Turkish EV charging market, read from 29 monthly EPDK reports · English summary below*
 
+**Tek sayfalık özet:** [ozet/ozet.pdf](ozet/ozet.pdf) · [PNG](ozet/ozet.png)
+
 EPDK'nın Haziran 2024 – Ekim 2026 arasında yayımladığı 29 aylık şarj piyasası raporunu (PDF) makine okunur veriye çevirdim, kontrol ettim ve bir şarj ağı işletmecisinin (CPO) soracağı dört soruya baktım. Her sayı bu repodaki kodla yeniden üretilebilir.
 
 ## Dört bulgu
@@ -72,6 +74,20 @@ Aşağıdakiler veriden çıkan **yorumlar**, kanıtlanmış sonuçlar değil:
 - **Yatırım ultra hızlıya kayıyor.** Yeni DC kurulumlarının ağırlığı 151 kW üstünde, 23–50 kW neredeyse hiç kurulmuyor. Rekabet bu sınıfta yoğunlaşacak.
 - **Güney sahilinde mevsimsellik var.** Antalya'nın tüketimi yazın belirgin biçimde artıyor. Bu bölgede kapasite planı yaz zirvesine göre yapılmalı.
 
+## Bir işletmecinin kendi verisiyle neler yapılabilir
+
+Bu analiz kamuya açık, ülke ortalaması düzeyindeki veriyle sınırlı. Bir şarj ağı işletmecisinin kendi otomasyon sisteminde (OCPP oturum kayıtları) ise her şarjın istasyonu, soketi, başlangıç-bitiş zamanı ve enerjisi var. Aynı yöntemle o veriden şunlar çıkarılabilir:
+
+| Soru | Ne gerekir | Çıktı |
+|---|---|---|
+| Hangi istasyon dolu, hangisi boş? | Oturum kayıtları (istasyon, soket, süre) | İstasyon bazında doluluk ve soket başına enerji sıralaması |
+| Kuyruk hangi saatlerde oluşuyor? | Oturumların başlangıç-bitiş zamanları | Saat × gün ısı haritası, sıkışma riski olan istasyonlar |
+| Yeni DC'yi nereye koymalı? | Mevcut istasyonların performansı + konum | Benzer konumlardaki istasyonların performansına dayalı yer skoru |
+| Yaz zirvesine kapasite yeter mi? | Geçen yazın oturum verisi | İstasyon bazında yaz/kış oranı ve kapasite önerisi |
+| Hangi tarife daha çok kazandırır? | Tarife değişiklikleri öncesi/sonrası oturumlar | Fiyat değişiminin şarj sayısına etkisi (kontrol grubuyla) |
+
+Her çıktı bu repodaki gibi olur: tekrar üretilebilir kod, kaynağıyla karşılaştırılmış sayılar ve "neyi bilmiyoruz" bölümü.
+
 ## Neyi bilmiyoruz
 
 - **İl ve istasyon bazında veri yok.** EPDK raporları il düzeyinde yalnızca tüketimde ilk 10 ili veriyor. TÜİK il bazında elektrikli araç sayısı yayımlamıyor (il × yakıt türü kırılımı yok; ayrıntı YONTEM.md'de). Haberlerdeki il bazlı elektrikli araç sayıları bu yüzden resmi kaynaktan doğrulanamıyor.
@@ -92,6 +108,7 @@ python analiz/cikar_il.py; python analiz/cikar_guc_satis.py; python analiz/cikar
 python analiz/cikar_il_ea.py # TÜİK açık veri servisinden il otomobil sayıları
 python analiz/kontrol_il.py; python analiz/kontrol_guc_satis.py; python analiz/kontrol_marka.py; python analiz/kontrol_il_ea.py
 python analiz/analiz.py      # grafikler + veri/sonuclar.json
+python analiz/ozet.py        # tek sayfalık özet (ozet/)
 ```
 
 ## Nasıl yapıldı
