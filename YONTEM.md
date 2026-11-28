@@ -52,6 +52,8 @@ Ayrıntılı yöntem ve kontrol çıktıları `ajan-raporlari/` altında. Her bi
 - **Marka verisi** (`cikar_marka.py`). 2026-10 dışındaki raporlarda çubuk grafiğin marka adları metin değil vektör çizim. Adlar sayfa görüntüsünden okundu ve kodda sabit olarak duruyor. 2024-06, 2025-01 ve 2025-09 aylarının adları görüntüyle elle karşılaştırıldı, hepsi doğru. Aynı markanın farklı yazımları tek ada indirildi (Wat = Wat Mobilite, Zeplin = Zeplin Car Rental vb.). Pasta grafiklerinde marka adı yok; yüzdeler yalnız doğrulama için kullanıldı. Yalnız ilk 10/20 marka bilindiği için HHI hesaplanmadı, CR1/CR3/CR5 hesaplandı.
 - **TÜİK il verisi** (`cikar_il_ea.py`). TÜİK'in açık JSON servisi (`databrowser2.tuik.gov.tr`, girişsiz) kullanıldı. Sonuç olumsuz: **TÜİK il × yakıt türü kırılımı yayımlamıyor.** Yakıt veri setinde yalnız Türkiye var, il veri setinde yakıt boyutu yok. Bu yüzden il bazında elektrikli araç sayısı resmi kaynaktan alınamadı. Alınanlar: il bazında toplam otomobil (Ekim 2026) ve ülke geneli elektrikli otomobil serisi (2005–2026). Ekim 2026'da TÜİK elektrikli otomobil sayısı 501.005, EPDK raporundaki elektrikli araç sayısı 506.372 (%1,07 fark; EPDK sayısı otomobil dışı araçları da kapsıyor olabilir).
 
+- **EPİAŞ elektrik fiyatı (PTF): eklenmedi.** Şeffaflık Platformu'nun veri servisi kimlik doğrulaması (TGT) istiyor ve girişsiz istekler 401 dönüyor. Kural gereği hesap açılmadı, giriş yapılmadı. Saatlik fiyatla şarj talebini karşılaştırmak için ücretsiz bir EPİAŞ hesabıyla `cikar_ptf` adımı ileride eklenebilir.
+
 ## Sınırlar
 
 - İl, ilçe ve istasyon bazında veri yok. Konum hakkında hiçbir şey söylenemez.
